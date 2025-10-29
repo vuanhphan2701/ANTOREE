@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-container
+    restart: always                   # Tự khởi động lại nếu tắt
+    environment:
+      MYSQL_ROOT_PASSWORD: 
+    ports:
+      - "3306:3306"
+    volumes:
+      - database_db_data:/var/lib/mysql  # Đảm bảo tên volume ở đây khớp với tên đã tạo
+    networks:
+      - mysql-networkns
+
+volumes:
+  database_db_data: {}  # Định nghĩa volume ở đây
+
+networks:
+  mysql-network:
+    driver: bridge

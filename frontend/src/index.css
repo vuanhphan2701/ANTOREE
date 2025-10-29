@@ -1,0 +1,9 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thêm một số CSS tùy chỉnh nếu cần */
+.active-link {
+    @apply text-white font-semibold;
+}
